@@ -1,7 +1,9 @@
 #include <iostream>
 using namespace std;
 /*
-struct Player
+* 
+* int A = 5; // gloabal
+struct Player // public
 {
     string name;
     short age;
@@ -65,6 +67,16 @@ public:
             this->goals += goals;
     }
    
+};
+
+class User {
+private:
+    string login;
+	string password;
+    string email;
+public:
+    void Print(){}
+
 };
 int main()
 {
