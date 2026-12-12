@@ -115,11 +115,17 @@ public:
 	}
 	Student(const Student &other)
 	{
-		this->name = other.name;
-		this->lastname = other.lastname;
-		this->middlename = other.middlename;
-		this->marks = other.marks;
+		cout << "Copy constructor " << endl;
+		this->name = other.name;            //Petro   --> Petro
+		this->lastname = other.lastname;    // Oliunuk --> Oliunuk
+		this->middlename = other.middlename;//Muk   --> Muk
+		//this->marks = other.marks;          //0x11444   ->  0x11444       
 		this->countMarks = other.countMarks;
+		this->marks = new int[countMarks];
+		for (int i = 0; i < countMarks; i++)
+		{
+			this->marks[i] = other.marks[i];
+		}
 		this->average = other.average;
 	}
 	void AddMark(int mark)
