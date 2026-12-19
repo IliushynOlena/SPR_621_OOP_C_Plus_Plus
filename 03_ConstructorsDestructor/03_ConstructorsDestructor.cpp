@@ -1,5 +1,16 @@
 #include <iostream>
+#include <windows.h>   
+
 using namespace std;
+
+void gotoxy(int x, int y)
+{
+	COORD coordinate;
+	coordinate.X = x;
+	coordinate.Y = y;
+	SetConsoleCursorPosition(GetStdHandle(STD_OUTPUT_HANDLE), coordinate);
+}
+class Rectanglee{};
 
 struct Date
 {
@@ -128,18 +139,7 @@ public:
 		}
 		this->average = other.average;
 	}
-	void AddMark(int mark)
-	{
-		int* temp = new int[countMarks + 1];
-		for (int i = 0; i < countMarks; i++)
-		{
-			temp[i] = marks[i];
-		}
-		temp[countMarks] = mark;
-		delete[]marks;
-		marks = temp;
-		countMarks++;
-	}	
+	void AddMark(int mark);
 	void Initialize()
 	{
 		name = "no name";
@@ -155,10 +155,9 @@ public:
 		group_name = "no group";
 	}
 	//setters
-	void setMiddleName(string middlename)
-	{
-		this->middlename = middlename;
-	}
+	void setMiddleName(string middlename);//prototype 
+
+
 	void setCity(string city)
 	{
 		this->city = city;
@@ -216,11 +215,14 @@ public:
 class Animal
 {
 	//default constructor
+	//copy constructor
 	//destructor
 };
 
 int main()
 {
+
+	Rectanglee r;
 	/*
 	Animal animal;//default constructor
 
@@ -250,7 +252,7 @@ int main()
 	if (true)
 	{
 		Student st3("Petro", "Ivanchuk", "Oleksandrovich");
-		st3.Print();
+		gotoxy(10, 10);  st3.Print();
 
 		st3.AddMark(12);
 		st3.AddMark(11);
@@ -270,3 +272,21 @@ int main()
 	
 }
 
+void Student::AddMark(int mark)
+{
+	int* temp = new int[countMarks + 1];
+	for (int i = 0; i < countMarks; i++)
+	{
+		temp[i] = marks[i];
+	}
+	temp[countMarks] = mark;
+	delete[]marks;
+	marks = temp;
+	countMarks++;
+}
+
+//setters
+inline void Student::setMiddleName(string middlename)
+{
+	this->middlename = middlename;
+}
